@@ -15,11 +15,9 @@
 <meta property="og:image:alt" content="Five dice above the Quint logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e141c">
-<meta name="pips-build" content="20261218200000">
-<!-- Smart App Banner ("Get the app" bar in iPhone Safari): once Quint is on the App Store, replace APP_STORE_ID with
-     its numeric ID (from App Store Connect > App Information > Apple ID) and uncomment the line below.
-<meta name="apple-itunes-app" content="app-id=APP_STORE_ID">
--->
+<!-- Smart App Banner ("Get the app" bar in iPhone Safari); left out of the app by app/build.mjs -->
+<meta name="apple-itunes-app" content="app-id=6846881673">
+<meta name="pips-build" content="20261220150000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -458,6 +456,9 @@ tr.cat.pick .pot { opacity: 1; background: var(--brass); color: #1d1505; border-
 .dgQR svg { display: block; width: 100%; height: 100%; }
 .dgLinks { margin: 28px 0 0; font-size: 14px; color: var(--muted); }
 .dgLinks a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.dgApp { margin: 22px 0 0; }
+.dgApp a { display: inline-block; padding: 12px 22px; border-radius: 12px; background: var(--brass); color: #1d1505; font-family: var(--display); font-weight: 800; font-size: 15px; text-decoration: none; }
+.dgApp a:hover { filter: brightness(1.08); }
 .dgUrl { margin: 18px 0 0; font-family: var(--mono); font-size: 14px; color: var(--brass); word-break: break-all; }
 .set { margin: 0 0 18px; }
 .panel .setLinks { margin: 0 0 -6px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--muted, #8794a5); }
@@ -877,6 +878,7 @@ html[data-text="l"] .sheet, html[data-text="l"] .msg, html[data-text="l"] .seat,
     <p class="dgSub" id="dgSub">Scan with your phone's camera to play.</p>
     <div class="dgQR" id="dgQR" aria-hidden="true"></div>
     <p class="dgUrl" id="dgUrl"></p>
+    <p class="dgApp"><a href="https://apps.apple.com/app/id6846881673">Get Quint on the App Store</a></p>
     <p class="dgLinks"><a href="support.html">Help &amp; support</a> &middot; <a href="privacy.html">Privacy policy</a></p>
   </div>
 </div>

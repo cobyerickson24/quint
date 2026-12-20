@@ -28,6 +28,7 @@ swap("add('https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js').c
 // website-only pieces: the Home Screen manifest
 html = html.replace(/<!-- desk-gate:[\s\S]*?<!-- \/desk-gate -->\n?/, ''); // phones only; the app never shows the laptop page
 html = html.replace(/<link rel="manifest"[^>]*>\n?/, '');
+html = html.replace(/<!-- Smart App Banner[^\n]*\n<meta name="apple-itunes-app"[^>]*>\n?/, ''); // the App Store banner is for Safari, not the app itself
 if (/https:\/\/(cdnjs|unpkg|fonts\.g)/.test(html)) throw new Error('build: an internet link is left in the page');
 fs.writeFileSync(path.join(www, 'index.html'), html);
 
