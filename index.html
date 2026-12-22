@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#0e141c">
 <!-- Smart App Banner ("Get the app" bar in iPhone Safari); left out of the app by app/build.mjs -->
 <meta name="apple-itunes-app" content="app-id=6846881673">
-<meta name="pips-build" content="20261220150000">
+<meta name="pips-build" content="20261222120000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -27,6 +27,8 @@
 <link rel="manifest" href="/manifest.webmanifest?v=4">
 <style>
 /* page shell */
+/* JetBrains Mono's 0 without the dot in the middle (read as an 8 at small sizes); only covers "0", the rest falls through to JetBrains Mono */
+@font-face { font-family: "QuintZero"; font-weight: 100 800; font-display: swap; unicode-range: U+0030; src: url(data:font/woff2;base64,d09GMgABAAAAAAOwABEAAAAACIgAAANRAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcKgZgP1NUQVSBICceADQvTBEICoEYgRgwagE2AiQDBgsGAAQgBYdGByAbVwdILgpsY9rCPYpmh+NQyhgZK/jRmD3HQ7xd1Kv6PcLKs4APUgQ4YgomwSURFUnu+5/TSwldX+W3BaYhB/kyMK5Cj8B2v+1mHmBXIBkEALEFkZ7XT6lJa1bQCjQpbDIY2QCn/P+fDGQ8WFmS/s819c5Oh8P6q2SbR6VFYlEV0L0JTTwDo7FtPsSBwN6JNG9MXeS7ucwkmflGBbrmWygOGcc7iKigrgGBrhVWSUtnqcs3NCBrnAyqPCOdafIOOQNw9POfiDOpxwFA0gEQAHDUAvCYYVP59/9XKf/GOgjIFfI2JhpCaEtM18QyedMhIQVccmmNSgt9E9sc4Y3Gh4wq7kOcCcQTSIhG/Eo8QZ4BSIhmPoQ8A8jvkRCtMkF+T5lAsfJm8yEoQsYYCAQIjcc8MDZt6ybLr5nCFJAomK4ITFeZoFIJbKprEqtfEhAdS2FXdxM7zlBpKIeAZsbRXjTI9j79aJIPIQbRokwQQyHq2ggkqNDAGuwLqECRVSlTW68xqM6twfPPBH25R7k9onenmbxN9bQ74w56uUNxEZtvf9bm4t7967X9ddZ2Dt6brbNn03nrs3MsljQxnDWfzlpf6fPjcHscTUfbJoNGsEXvXAlDwqrbQteG20yZGZkRlSoTkZCyY8b3bcOa04mj1i8fEH4ZLE4dzpDGP/+ooUbaPrsPfPnii19eV53dBXJH3vuan+nh3y7lS3jn5Qdv+OL4m/85//ds56doShD8UEOeYcBc4QiijE/k5TsopIkCgnSb5mslqg4e4g1hvocgDb0JxT4+h8q6WAINc+M4aFoTF1OHdsQDXEE/noPK0JvQ0I9XoakdH0LL1PgSerbF39C3JTfAwIY8G4Z25T0w0s9n1hvTzZdtJssfh0wkQcQWm9Q5ccoQ5X+Do/DQnIMmM7iIY5kMJuIEDpOCx0LEgTxIYnK4iFUuhpDF1bfRRheRIYmHUXYek67iVJxl3q3ngjlv8EXYo6E56sxbbLbZ3nbnBqsblOZLh0akuh7wuc1ki53wrpBnQ/s63HVYDpkFucquI9OUXcUhqjje2tEj/ojhEx7HJI9unqvhrPxCkg5LDaW+OQk+zYhX/lx+hPKpgrGK5fl0B9E0MtZs9hPJ6gvUEQAAAAA=) format("woff2"); }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; }
 [hidden] { display: none !important; }
@@ -53,7 +55,7 @@ html, body, button, .stage { touch-action: manipulation; } /* no double-tap zoom
   --zero: #d27a66;
   --display: "Unbounded", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body: "Manrope", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --mono: "QuintZero", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -2659,7 +2661,8 @@ html[data-text="l"] .sheet, html[data-text="l"] .msg, html[data-text="l"] .seat,
       if (val !== null) {
         const fresh = state.last && state.last.p === i && state.last.id === id && popAge < 600;
         // each player's latest box keeps a soft gold tint until they score again (it used to be told on their card)
-        const recent = id === (pl.lastId || (pl.lastCat && (CATS.find(c => (c.s || c.label) === pl.lastCat) || {}).id));
+        // ...hidden once that player starts rolling, so it isn't mistaken for a score you could take
+        const recent = !(isCur && state.rollsLeft < 3) && id === (pl.lastId || (pl.lastCat && (CATS.find(c => (c.s || c.label) === pl.lastCat) || {}).id));
         return `<td class="${cls}${recent ? ' lastbox' : ''}"><span class="${fresh ? 'fresh' : ''} ${val === 0 ? 'zero' : ''}"${fresh && popAge > 30 ? ` style="animation-delay:-${Math.round(popAge)}ms"` : ''}>${val}</span></td>`;
       }
       if (isCur && L) {
