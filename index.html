@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#0e141c">
 <!-- Smart App Banner ("Get the app" bar in iPhone Safari); left out of the app by app/build.mjs -->
 <meta name="apple-itunes-app" content="app-id=6846881673">
-<meta name="pips-build" content="20261222120000">
+<meta name="pips-build" content="20261226120000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -317,7 +317,7 @@ td.v .zero { color: var(--zero); opacity: .95; }
 td.v.lastbox > span, td.v.lastbox > span.zero { color: var(--brass); } /* each player's latest score reads in gold */
 td.v .fresh { display: inline-block; animation: pop .6s cubic-bezier(.3,1.6,.5,1); color: var(--brass); }
 @keyframes pop { 0% { transform: scale(.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-.pot { width: 100%; max-width: 54px; height: 30px; border-radius: 8px; cursor: pointer; border: 1px dashed rgba(220,171,85,.55); background: rgba(220,171,85,.06); font-family: var(--mono); font-weight: 700; font-size: 14px; color: var(--brass); transition: background .15s, transform .15s; }
+.pot { width: 100%; max-width: 54px; height: 30px; padding: 0; text-align: center; border-radius: 8px; cursor: pointer; border: 1px dashed rgba(220,171,85,.55); background: rgba(220,171,85,.06); font-family: var(--mono); font-weight: 700; font-size: 14px; color: var(--brass); transition: background .15s, transform .15s; }
 @media (hover: hover) { .pot:not(:disabled):hover { background: var(--brass); color: #1d1505; border-style: solid; transform: scale(1.06); } } /* mice only: a tap on a phone left it stuck lit */
 .pot:not(:disabled):active, .pot:focus-visible { background: var(--brass); color: #1d1505; border-style: solid; transform: scale(1.06); }
 .pot:disabled { cursor: default; opacity: .55; transform: none; }
