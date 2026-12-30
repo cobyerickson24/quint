@@ -1,17 +1,19 @@
 # Quint
 
-A five-dice scoring game (Yahtzee-style) with real 3D physics dice, built as a single-page web app that installs on a phone like a native app.
+A five-dice scoring game (Yahtzee-style) with real 3D physics dice. Free, with no ads, on iPhone and the web.
 
-**Play it:** https://quintdice.com/
+- **iPhone:** [Quint: Dice Game on the App Store](https://apps.apple.com/app/id6846881673)
+- **Web:** [quintdice.com](https://quintdice.com/)
 
 ## Features
 
-- **3D physics dice.** Dice tumble and settle in a wooden tray with a physics engine (three.js + cannon.js); tap a die to move it to the hold shelf.
-- **Play a friend online, phone to phone.** One player shares an invite link; the phones connect directly over WebRTC (PeerJS is used only to find each other). Both phones keep a copy of the game, send a heartbeat, and reconnect automatically if either one closes the app or drops off Wi-Fi.
-- **Computer opponent** that weighs each scoring box against its expected value.
+- **3D physics dice.** Dice tumble and settle in a wooden tray (three.js for rendering, cannon.js for physics). Tap a die to move it to the hold shelf.
+- **Play a friend online.** One player shares a 5-letter code or invite link, and the two devices connect directly over WebRTC (PeerJS is only used to find each other). Both keep a copy of the game and reconnect on their own if one drops off Wi-Fi or closes the app. Invite links open the iPhone app when it's installed.
+- **Computer opponent** with three levels. It weighs each scoring box against its expected value and uses the same physics dice as you.
 - **Solo and pass-and-play** for up to 4 players on one device.
-- **Installable and offline.** Add it to the home screen on iPhone or Android; a service worker loads the newest version when online and the saved copy when offline. Games in progress survive closing the app.
-- **Stats** for high scores, averages, Quints (five of a kind) and record against the computer.
+- **Stats** for best scores, averages, Quints, and your record against each computer level.
+- **Game Center** (iPhone): leaderboards and achievements.
+- **Accessibility:** VoiceOver labels and Reduce Motion support.
 
 ## Rules in brief
 
@@ -23,6 +25,33 @@ Thirteen rounds, up to three throws a turn. Hold any dice between throws, then s
 
 ## How it's built
 
-Everything is in one file, [`index.html`](index.html): plain HTML, CSS and JavaScript with no build step. Libraries load from a CDN: three.js for rendering, cannon.js for physics, and PeerJS for online play. [`sw.js`](sw.js) is the service worker and [`manifest.webmanifest`](manifest.webmanifest) makes it installable.
+One codebase runs both the website and the iPhone app.
 
-To run it locally, serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000`.
+**The game** is a single file, [`index.html`](index.html): plain HTML, CSS and JavaScript. The website is served from this repo by GitHub Pages, loads its libraries from a CDN, and installs to the home screen with a service worker ([`sw.js`](sw.js)) and a web manifest.
+
+**The iPhone app** ([`app/`](app)) wraps the same `index.html` in a native iOS app with [Capacitor](https://capacitorjs.com):
+
+- A build script ([`app/build.mjs`](app/build.mjs)) makes the app's copy of the game, with the libraries and fonts bundled so it opens instantly and plays offline.
+- Native Swift code ([`app/ios/App/App`](app/ios/App/App)):
+  - [`GameCenterPlugin.swift`](app/ios/App/App/GameCenterPlugin.swift), a custom Capacitor plugin for Game Center sign-in, leaderboards, achievements and the Game Center screen.
+  - [`AppDelegate.swift`](app/ios/App/App/AppDelegate.swift), the app and scene life cycle, including invite links that open the app.
+- Capacitor plugins for haptics, the share sheet, App Store review prompts, the status bar, and native storage (a backup of stats and settings that iOS won't clear).
+
+More in [`app/README.md`](app/README.md).
+
+## Repo layout
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The whole game |
+| `sw.js`, `manifest.webmanifest` | Offline support and home-screen install for the website |
+| `privacy.html`, `support.html` | Privacy policy and support pages |
+| `.well-known/` | Lets invite links open the iPhone app |
+| `app/` | The iPhone app (Capacitor + Swift) |
+| `app/ROADMAP.md` | What's next |
+
+## Running it locally
+
+Website: serve the folder with any static server (for example `python3 -m http.server`) and open `http://localhost:8000`.
+
+iPhone app: see [`app/README.md`](app/README.md).
