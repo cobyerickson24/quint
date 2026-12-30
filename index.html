@@ -2298,7 +2298,7 @@ html[data-text="l"] .sheet, html[data-text="l"] .msg, html[data-text="l"] .seat,
     gcReport({ total: t.total, bonus: !!t.bonus, quints: yz, joker: p.fiveBonus > 0, clean: CATS.every(c => p.scores[c.id] > 0), r, mode: state.mode });
   }
   /* ================= Game Center (iPhone app only) ================= */
-  // Leaderboards and achievements live in App Store Connect under these IDs (see app/GAMECENTER.md).
+  // Leaderboards and achievements live in App Store Connect under these IDs.
   const GC = APP && Capacitor.Plugins && Capacitor.Plugins.GameCenter;
   const GC_LB = { best: 'quint.best', quints: 'quints.quints', streak: 'quint.streak' };
   let gcOn = false;

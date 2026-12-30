@@ -36,9 +36,3 @@ npm run ios      # builds www/, copies it into the Xcode project and opens Xcode
 
 After changing `../index.html`, run `npm run sync` to rebuild and copy it into Xcode. Signing uses the
 developer's own Apple team (bundle ID `com.cobyerickson.pips`).
-
-## Other docs
-
-- [`GAMECENTER.md`](GAMECENTER.md): leaderboard and achievement IDs
-- [`STORE.md`](STORE.md): App Store listing text
-- [`ROADMAP.md`](ROADMAP.md): planned features
