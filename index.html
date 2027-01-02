@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#0e141c">
 <!-- Smart App Banner ("Get the app" bar in iPhone Safari); left out of the app by app/build.mjs -->
 <meta name="apple-itunes-app" content="app-id=6846881673">
-<meta name="pips-build" content="20261226120000">
+<meta name="pips-build" content="20270102120000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -2416,7 +2416,7 @@ html[data-text="l"] .sheet, html[data-text="l"] .msg, html[data-text="l"] .seat,
   }
   // a long number (a 30\u201323 record) shrinks to fit its tile; only measurable once Stats is showing
   function fitTiles() {
-    document.querySelectorAll('#statsBody .tile b').forEach(b => { b.style.fontSize = ''; let f = parseFloat(getComputedStyle(b).fontSize); while (b.scrollWidth > b.clientWidth + 1 && f > 12) { f -= 1; b.style.fontSize = f + 'px'; } });
+    document.querySelectorAll('#statsBody .tile b').forEach(b => { b.style.fontSize = b.style.height = b.style.lineHeight = ''; const h = b.getBoundingClientRect().height; let f = parseFloat(getComputedStyle(b).fontSize); while (b.scrollWidth > b.clientWidth + 1 && f > 12) { f -= 1; b.style.fontSize = f + 'px'; } if (b.style.fontSize) { b.style.height = b.style.lineHeight = h + 'px'; } }); // a shrunk number keeps the full-size line, so the label under it stays level with the other tiles
   }
   // the panel keeps the height of its tallest tab, so the title, X, tabs and tiles stay put as you switch tabs
   function lockStatsHeight() {
